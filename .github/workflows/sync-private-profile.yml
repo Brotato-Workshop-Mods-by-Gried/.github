@@ -10,7 +10,9 @@ name: Sync members-only profile
 on:
   push:
     branches: [main]
-    paths: [profile/README.md]
+    paths:
+      - profile/README.md
+      - .github/workflows/sync-private-profile.yml
   workflow_dispatch:
 
 jobs:
@@ -22,19 +24,22 @@ jobs:
         with:
           path: public
 
-      - name: Check out .github-private
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ github.repository_owner }}/.github-private
-          token: ${{ secrets.PRIVATE_PROFILE_TOKEN }}
-          path: private
-
-      - name: Copy README and push if it changed
+      # Plain git instead of actions/checkout: also works while .github-private
+      # is still empty (no main branch yet), the first sync creates it.
+      - name: Copy README to .github-private and push if it changed
+        env:
+          TOKEN: ${{ secrets.PRIVATE_PROFILE_TOKEN }}
+          REPO: ${{ github.repository_owner }}/.github-private
         run: |
-          mkdir -p private/profile
-          cp public/profile/README.md private/profile/README.md
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${REPO}.git" private
           cd private
-          if git diff --quiet -- profile/README.md && [ -z "$(git status --porcelain -- profile/README.md)" ]; then
+          if ! git rev-parse --verify HEAD >/dev/null 2>&1; then
+            echo "Empty repository: creating branch main."
+            git checkout -b main
+          fi
+          mkdir -p profile
+          cp ../public/profile/README.md profile/README.md
+          if [ -z "$(git status --porcelain -- profile/README.md)" ]; then
             echo "Already up to date."
             exit 0
           fi
@@ -42,4 +47,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add profile/README.md
           git commit -m "Sync profile README from .github (${GITHUB_SHA::7})"
-          git push
+          git push origin HEAD:main
