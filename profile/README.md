@@ -21,8 +21,6 @@ All mods are published on the Steam Workshop under the namespace **GriEd**.
 Want to add your own tab to the stats panel? Use **Tab Manager** as a dependency
 and register your tab with one call, so it won't clash with other mods' tabs. See the
 [Tab Manager README](https://github.com/Brotato-Workshop-Mods-by-Gried/brotato-tab-manager#readme) for the API.
-Design guidelines for tabs (layout, controller focus, tooltips) are in the
-[workspace repo](https://github.com/Brotato-Workshop-Mods-by-Gried/brotato-workshop-mod-workspace/blob/main/tab-manager/guidelines/DESIGN_GUIDELINES.md).
 
 ## Repositories
 
@@ -31,8 +29,6 @@ Design guidelines for tabs (layout, controller focus, tooltips) are in the
 - [`brotato-coop-stats`](https://github.com/Brotato-Workshop-Mods-by-Gried/brotato-coop-stats): source of `GriEd-CoopStats`
 - [`brotato-effective-player-stats`](https://github.com/Brotato-Workshop-Mods-by-Gried/brotato-effective-player-stats): source of `GriEd-EffectivePlayerStats`
 - [`brotato-random-tile-marker`](https://github.com/Brotato-Workshop-Mods-by-Gried/brotato-random-tile-marker): source of `GriEd-RandomTileMarker`
-- [`brotato-workshop-mod-workspace`](https://github.com/Brotato-Workshop-Mods-by-Gried/brotato-workshop-mod-workspace): release zips, Steam change notes, Workshop texts and plans for upcoming mods
-
 ## Feedback
 
 Found a bug or have an idea? Open an issue in the mod's repo, or leave a comment
